@@ -6,6 +6,7 @@
     "whatsapp": "8801XXXXXXXXX",
     "youtube": "https://youtube.com/@riyadgaming-p5o",
     "facebook": "",
+    "live": "",
     "hours": "10am – 12am, every day",
     "notice": "New season cup starts 4 January. Registration is open."
   },
@@ -198,33 +199,155 @@
       "schedule": "Final played 14 December"
     }
   ],
+  "matches": [
+    {
+      "event": "Pro Showmatch",
+      "round": "Showmatch",
+      "home": "Riyad",
+      "homeScore": 0,
+      "away": "Shadow_FC",
+      "awayScore": 0,
+      "date": "2026-12-27",
+      "time": "21:00",
+      "status": "Upcoming",
+      "video": "https://youtube.com/@riyadgaming-p5o"
+    },
+    {
+      "event": "Pro Showmatch",
+      "round": "Showmatch",
+      "home": "Tanvir10",
+      "homeScore": 0,
+      "away": "RedTiger",
+      "awayScore": 0,
+      "date": "2026-12-27",
+      "time": "21:30",
+      "status": "Upcoming",
+      "video": "https://youtube.com/@riyadgaming-p5o"
+    },
+    {
+      "event": "December Cup",
+      "round": "Quarter-final",
+      "home": "Shadow_FC",
+      "homeScore": 2,
+      "away": "NeymarBD",
+      "awayScore": 0,
+      "date": "2026-12-14",
+      "time": "20:00",
+      "status": "Finished",
+      "video": ""
+    },
+    {
+      "event": "December Cup",
+      "round": "Quarter-final",
+      "home": "RedTiger",
+      "homeScore": 3,
+      "away": "Rakib_07",
+      "awayScore": 2,
+      "date": "2026-12-14",
+      "time": "20:00",
+      "status": "Finished",
+      "video": ""
+    },
+    {
+      "event": "December Cup",
+      "round": "Quarter-final",
+      "home": "Tanvir10",
+      "homeScore": 1,
+      "away": "Ghost_GK",
+      "awayScore": 0,
+      "date": "2026-12-14",
+      "time": "20:20",
+      "status": "Finished",
+      "video": ""
+    },
+    {
+      "event": "December Cup",
+      "round": "Quarter-final",
+      "home": "Arafat99",
+      "homeScore": 2,
+      "away": "Messi_BD",
+      "awayScore": 1,
+      "date": "2026-12-14",
+      "time": "20:20",
+      "status": "Finished",
+      "video": ""
+    },
+    {
+      "event": "December Cup",
+      "round": "Semi-final",
+      "home": "Shadow_FC",
+      "homeScore": 2,
+      "away": "RedTiger",
+      "awayScore": 0,
+      "date": "2026-12-14",
+      "time": "21:00",
+      "status": "Finished",
+      "video": ""
+    },
+    {
+      "event": "December Cup",
+      "round": "Semi-final",
+      "home": "Tanvir10",
+      "homeScore": 3,
+      "away": "Arafat99",
+      "awayScore": 1,
+      "date": "2026-12-14",
+      "time": "21:00",
+      "status": "Finished",
+      "video": ""
+    },
+    {
+      "event": "December Cup",
+      "round": "Final",
+      "home": "Shadow_FC",
+      "homeScore": 3,
+      "away": "Tanvir10",
+      "awayScore": 1,
+      "date": "2026-12-14",
+      "time": "22:00",
+      "status": "Finished",
+      "video": "https://youtube.com/@riyadgaming-p5o"
+    }
+  ],
   "leaderboard": [
     {
       "player": "Shadow_FC",
       "points": 42,
-      "wins": 14
+      "wins": 14,
+      "played": 18
     },
     {
       "player": "Tanvir10",
       "points": 39,
-      "wins": 13
+      "wins": 13,
+      "played": 17
     },
     {
       "player": "RedTiger",
       "points": 33,
-      "wins": 11
+      "wins": 11,
+      "played": 16
     },
     {
       "player": "NeymarBD",
       "points": 30,
-      "wins": 10
+      "wins": 10,
+      "played": 15
     },
     {
       "player": "Ghost_GK",
       "points": 27,
-      "wins": 9
+      "wins": 9,
+      "played": 15
     }
   ],
+  "spotlight": {
+    "title": "Player of the week",
+    "player": "Shadow_FC",
+    "detail": "Won the December Cup and didn't concede a goal until the final.",
+    "stats": "Cups won: 1\nGoals: 14\nClean sheets: 4",
+    "photo": ""
+  },
   "team": [
     {
       "name": "Riyad",

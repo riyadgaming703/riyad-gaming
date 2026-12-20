@@ -18,7 +18,8 @@ content:
           - { name: banner, label: YouTube banner image, type: image }
           - { name: whatsapp, label: "WhatsApp number (country code, no +, e.g. 8801712345678)", type: string }
           - { name: youtube, label: YouTube channel link, type: string }
-          - { name: facebook, label: Facebook page link (optional), type: string }
+          - { name: facebook, label: "Facebook page link (e.g. https://www.facebook.com/yourpage) - shows your page feed and Facebook buttons", type: string }
+          - { name: live, label: "Live stream link - paste your YouTube live link when you go live, empty it when the stream ends", type: string }
           - { name: hours, label: Support hours, type: string }
           - { name: notice, label: Announcement bar (leave empty to hide), type: string }
       - name: stats
@@ -75,12 +76,31 @@ content:
             label: Status
             type: select
             options:
-              values: [Open, Full, Finished]
+              values: [Open, Full, Live, Finished]
           - { name: winner, label: Winner (after it ends), type: string }
           - { name: image, label: Cover image (optional), type: image }
           - { name: prizes, label: "Prize split - one per line (1st: 3,000 coins)", type: text }
           - { name: schedule, label: "Schedule - one per line", type: text }
           - { name: rules, label: "Rules - one per line", type: text }
+      - name: matches
+        label: Match centre (scores and brackets)
+        type: object
+        list: true
+        fields:
+          - { name: event, label: "Event name (type it exactly like the tournament name to show it in that cup's bracket)", type: string }
+          - { name: round, label: "Round (e.g. Quarter-final, Semi-final, Final)", type: string }
+          - { name: home, label: Player 1, type: string }
+          - { name: homeScore, label: Player 1 goals, type: number }
+          - { name: away, label: Player 2, type: string }
+          - { name: awayScore, label: Player 2 goals, type: number }
+          - { name: date, label: Date, type: date }
+          - { name: time, label: "Time (24h, e.g. 21:00)", type: string }
+          - name: status
+            label: Status
+            type: select
+            options:
+              values: [Upcoming, Live, Finished]
+          - { name: video, label: "Stream or highlights link (optional)", type: string }
       - name: leaderboard
         label: Leaderboard (top first)
         type: object
@@ -89,6 +109,16 @@ content:
           - { name: player, label: Player, type: string }
           - { name: points, label: Points, type: number }
           - { name: wins, label: Wins, type: number }
+          - { name: played, label: Matches played, type: number }
+      - name: spotlight
+        label: Player of the week
+        type: object
+        fields:
+          - { name: title, label: "Heading (e.g. Player of the week, MVP of the month)", type: string }
+          - { name: player, label: "Player name (leave empty to hide this card)", type: string }
+          - { name: detail, label: One-line reason, type: string }
+          - { name: stats, label: "Stats - one per line (Goals: 14)", type: text }
+          - { name: photo, label: Photo (optional), type: image }
       - name: team
         label: Team members
         type: object

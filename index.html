@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riyad Gaming</title>
-<meta name="claude:search" content="Riyad Gaming is a game top-up store and eFootball esports site: pick a game, choose a pack, enter your ID and order on WhatsApp; plus tournaments in a swipeable row with countdowns and registration, a points leaderboard with bars, team, news and help. Bright orange hero, white page, black footer and a slanted RG badge, like a mobile game top-up shop.">
+<meta name="claude:search" content="Riyad Gaming is a game top-up store and eFootball esports site: pick a game, choose a pack, enter your ID and order on WhatsApp; tournaments with countdowns, live badges, brackets and registration; a match centre with live scores and results; a leaderboard with player profiles and player of the week; live YouTube stream, Facebook page feed, team, news and help. Bright orange hero, white page, black footer and a slanted RG badge.">
 <meta name="description" content="Top up eFootball coins, Apple USA gift cards and more in minutes, and join weekly eFootball tournaments. Order on WhatsApp, pay with bKash, Nagad or Rocket.">
 <meta name="theme-color" content="#ff7a1a">
+<link rel="preload" href="data/site.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--o:#ff7a1a;--ot:#c4540a;--k:#111214;--k2:#1d1e23;--g:#17c45e;--gt:#0b7f3a;--bg:#fff;--soft:#f4f5f7;--line:#e6e8ec;--mute:#5f6470}
@@ -43,7 +45,8 @@ button{cursor:pointer;background:none;border:0}
 .tag.hot{background:var(--o);color:var(--k)}
 /* notice + header */
 .notice{background:var(--k);color:var(--o);font-weight:600;font-size:14px;text-align:center;padding:8px 20px}
-.hdr{position:sticky;top:0;z-index:30;background:#fffffff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:30;background:#fffffff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+.hdr.sc{box-shadow:0 8px 28px #00000012}
 .hdr .wrap{display:flex;align-items:center;gap:14px;min-height:70px}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:26px;text-transform:uppercase;white-space:nowrap}
 .logo i{font-style:inherit;color:var(--ot)}
@@ -59,7 +62,13 @@ nav.main a:hover,nav.main a.on{color:var(--k);background:var(--soft)}
 .mnav{display:none;border-top:1px solid var(--line);padding:6px 20px 14px}
 .mnav a{display:block;padding:13px 0;font-weight:700;font-size:18px;border-bottom:1px solid var(--line)}
 .hdr.open .mnav{display:block}
-@media(max-width:960px){nav.main,.hdr .wa{display:none}.hdr .cart{margin-left:auto}.menubtn{display:grid}}
+@media(max-width:1100px){nav.main,.hdr .wa{display:none}.hdr .cart,.hdr .live{margin-left:auto}.hdr .live+.cart{margin-left:0}.menubtn{display:grid}}
+.live{display:inline-flex;align-items:center;gap:7px;background:#e5263b;color:#fff;font-weight:800;font-size:13px;padding:7px 11px;border-radius:9px;text-transform:uppercase;letter-spacing:.05em;flex:none}
+.live::before,.tag.lv::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.logo span{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){.hdr .wrap{gap:8px}.logo{font-size:22px;gap:8px}.logo svg{width:46px;height:32px}.hdr .live{font-size:0;gap:0;padding:10px}}
+.tag.lv{background:#e5263b;color:#fff}
 /* hero */
 .hero{background:var(--o);position:relative;overflow:hidden}
 .hero::before,.hero::after{content:"";position:absolute;top:-20%;bottom:-20%;transform:skewX(-18deg);pointer-events:none}
@@ -127,6 +136,76 @@ section{padding:96px 0 0}
 .ev .acts{display:flex;gap:8px;margin-top:auto}
 .ev .acts .btn{flex:1}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px;flex:1}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes sh{from{background-position:100% 0}to{background-position:0 0}}
+.ev,.mt{animation:up .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.bar i,.pb i{transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.reveal .pb i{animation-play-state:paused}.reveal.in .pb i{animation-play-state:running}
+.sk{background:linear-gradient(90deg,var(--soft) 30%,#e9ebef 50%,var(--soft) 70%);background-size:300% 100%;animation:sh 1.3s linear infinite;border-radius:18px}
+.next .sk{background-image:linear-gradient(90deg,var(--k2) 30%,#2a2c33 50%,var(--k2) 70%)}
+/* how it works */
+.how{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;counter-reset:h}
+.how li{background:var(--soft);border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}
+.how li::before{counter-increment:h;content:counter(h);font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:44px;line-height:1;color:var(--o);display:block}
+.how b{display:block;margin:6px 0 2px}
+.how span{font-size:14px;color:var(--mute)}
+/* match centre */
+.mts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.mt{border:1px solid var(--line);border-radius:20px;padding:16px 18px;background:#fff;display:flex;flex-direction:column;gap:12px}
+.mt.lv{border-color:#e5263b;box-shadow:0 0 0 1px #e5263b inset}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.tm{font-weight:700;font-size:17px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 0}
+.tm:hover{color:var(--ot)}
+.tm.r{text-align:right}
+.tm.l{color:var(--mute);font-weight:500}
+.vs b{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:34px;line-height:1;background:var(--soft);border-radius:10px;padding:6px 12px;min-width:84px;text-align:center}
+.mt.lv .vs b{background:#e5263b;color:#fff}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px}
+/* bracket */
+.bracket{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px}
+.rd{flex:0 0 200px;display:flex;flex-direction:column}
+.rd h5{margin:0 0 8px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.rms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.bm{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.bm div{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-size:14px}
+.bm div+div{border-top:1px solid var(--line)}
+.bm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm .w{font-weight:800;background:#fff8f2}.bm .w b{color:var(--ot)}
+.eacts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+/* spotlight + profile */
+.side{display:flex;flex-direction:column;gap:16px}
+.spot{background:var(--k);color:#fff;border-radius:22px;padding:22px;display:flex;gap:18px;align-items:center;position:relative;overflow:hidden}
+.spot::after{content:"";position:absolute;right:-20px;top:-20%;height:140%;width:46px;background:var(--o);transform:skewX(-18deg)}
+.spot>div:last-child{position:relative;z-index:1;padding-right:30px}
+.spot h3{font-size:34px;margin:8px 0 2px}
+.spot p{margin:0 0 12px;color:#a6aab5;font-size:15px}
+.av{width:84px;height:84px;border-radius:20px;background:var(--k2);display:grid;place-items:center;flex:none;overflow:hidden;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:38px;color:var(--o)}
+.av img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{background:#ffffff14;border-radius:8px;padding:4px 9px;font-size:13px}
+.chips b{color:var(--o);margin-right:4px}
+@media(max-width:420px){.spot{flex-direction:column;align-items:flex-start}}
+button.rank{width:100%;text-align:left;border-radius:10px;transition:background .15s}
+button.rank:hover{background:var(--soft)}
+button.win{width:100%;text-align:left}
+.facts.f5{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+.rec{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rec i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:var(--soft)}
+.rec i.W{background:#dcf7e6;color:var(--gt)}.rec i.L{background:#ffe1e4;color:#b3132a}
+/* video + facebook */
+.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fbx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:#1877f2;color:#fff;border-radius:24px;padding:28px;overflow:hidden}
+.fbx p{color:#dce8ff}
+.fbx .btn.w{color:#1877f2}
+.fbf{background:#fff;border-radius:14px;overflow:hidden;height:440px;max-width:500px;width:100%;justify-self:end}
+.fbf iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:860px){.fbx{grid-template-columns:minmax(0,1fr)}.fbf{justify-self:stretch;max-width:none}}
+.ask .soc2{display:flex;gap:8px;margin-top:8px}
+.ask .soc2 .btn{flex:1}
 /* leaderboard */
 .lb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
 @media(max-width:900px){.lb{grid-template-columns:minmax(0,1fr)}}
@@ -205,9 +284,10 @@ details p{margin:0 0 20px;color:var(--mute)}
 /* overlays */
 .scrim{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
+.sheet::before{content:"";display:none;position:absolute;z-index:2;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#d5d8de}
 .sheet{position:fixed;z-index:42;left:50%;top:50%;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);background:#fff;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-46%);transition:opacity .25s,transform .25s}
 .sheet.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-@media(max-width:640px){.sheet{left:0;right:0;top:auto;bottom:0;width:100%;max-height:92%;border-radius:24px 24px 0 0;transform:translateY(100%)}.sheet.on{transform:none}}
+@media(max-width:640px){.sheet{left:0;right:0;top:auto;bottom:0;width:100%;max-height:92%;border-radius:24px 24px 0 0;transform:translateY(100%);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}.sheet.on{transform:none}.sheet::before{display:block}.sheet .shd{padding-top:20px;touch-action:none}}
 .shd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .shd .ic{width:44px;height:44px;border-radius:12px;background:var(--k);display:grid;place-items:center;flex:none}
 .shd .ic svg{width:30px;height:30px}
@@ -266,12 +346,13 @@ details p{margin:0 0 20px;color:var(--mute)}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#top" id="logo" aria-label="Home"></a>
-    <nav class="main" aria-label="Main"><a href="#topup">Top-up</a><a href="#cups">Tournaments</a><a href="#ranks">Leaderboard</a><a href="#news">News</a><a href="#help">Help</a></nav>
+    <nav class="main" aria-label="Main"><a href="#topup">Top-up</a><a href="#cups">Tournaments</a><a href="#matches">Matches</a><a href="#ranks">Leaderboard</a><a href="#news">News</a><a href="#help">Help</a></nav>
+    <a class="live" id="hLive" href="#watch" hidden>Live</a>
     <button class="iconbtn cart" id="openCart" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.5 11h10L20 8H6.5" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.4" fill="currentColor"/><circle cx="17" cy="19" r="1.4" fill="currentColor"/></svg><b id="cartCount">0</b></button>
     <a class="btn sm g wa" id="hWa" href="#">WhatsApp us</a>
     <button class="iconbtn menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <div class="mnav" id="mnav"><a href="#topup">Top-up</a><a href="#cups">Tournaments</a><a href="#ranks">Leaderboard</a><a href="#news">News</a><a href="#help">Help</a></div>
+  <div class="mnav" id="mnav"><a href="#topup">Top-up</a><a href="#cups">Tournaments</a><a href="#matches">Match centre</a><a href="#ranks">Leaderboard</a><a href="#news">News</a><a href="#help">Help</a><a id="mFb" href="#" target="_blank" rel="noopener" hidden>Facebook page</a></div>
 </header>
 
 <main id="top">
@@ -282,13 +363,13 @@ details p{margin:0 0 20px;color:var(--mute)}
     <div class="cta"><a class="btn" href="#topup">Top up now</a><a class="btn ln" href="#cups">Join a cup</a></div>
     <div class="nums" id="nums"></div>
   </div>
-  <div class="next" id="next"><span class="tag hot">Next cup</span><h3>Loading…</h3></div>
+  <div class="next" id="next"><span class="tag hot">Next cup</span><div class="sk" style="height:34px;margin:14px 0 8px;width:70%"></div><div class="sk" style="height:64px;margin:18px 0"></div><div class="sk" style="height:48px"></div></div>
 </div></div>
 
 <div class="wrap" id="topup">
   <div class="games">
     <div class="top"><div><h2>Choose a game</h2><div class="small">Tap a game, pick a pack, enter your ID. That's it.</div></div></div>
-    <div class="ggrid" id="games"></div>
+    <div class="ggrid" id="games"><div class="sk" style="height:170px"></div><div class="sk" style="height:170px"></div><div class="sk" style="height:170px"></div><div class="sk" style="height:170px"></div></div>
     <div class="why">
       <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 1 3 12h6l-1 7 8-11h-6z" fill="#ff7a1a"/></svg><span id="wDel">Delivered in 5–30 min</span></span>
       <span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#17c45e"/><path d="m6 10 3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/></svg>No password needed</span>
@@ -308,13 +389,28 @@ details p{margin:0 0 20px;color:var(--mute)}
     </div>
   </div>
   <div class="scroller" id="evs" tabindex="0" aria-label="Tournaments"></div>
+  <ol class="how reveal" aria-label="How tournaments work">
+    <li><b>Register</b><span>Open a cup and send your details on WhatsApp.</span></li>
+    <li><b>Join the group</b><span>We add you to the bracket group and share the draw.</span></li>
+    <li><b>Check in</b><span>Say "ready" in the group 30 minutes before kick-off.</span></li>
+    <li><b>Play &amp; report</b><span>Play your match and send a result screenshot.</span></li>
+    <li><b>Win prizes</b><span>Winners get coins or cash and a spot on the leaderboard.</span></li>
+  </ol>
+</div></section>
+
+<section id="matches"><div class="wrap">
+  <div class="head reveal">
+    <div><h2>Match centre</h2><p>Live scores, upcoming fixtures and results. Tap a player to see their profile.</p></div>
+    <div class="pills" role="tablist" aria-label="Matches" id="mPills"></div>
+  </div>
+  <div class="mts" id="mts"></div>
 </div></section>
 
 <section id="ranks"><div class="wrap">
-  <div class="head reveal"><div><h2>Leaderboard</h2><p>Season points from every Riyad Gaming cup. 3 points for a win.</p></div></div>
+  <div class="head reveal"><div><h2>Leaderboard</h2><p>Season points from every Riyad Gaming cup. 3 points for a win. Tap a player to see their profile.</p></div></div>
   <div class="lb">
     <div class="panel reveal" id="board"></div>
-    <div class="panel reveal"><h3>Recent champions</h3><div id="winners"></div></div>
+    <div class="side"><div id="spot" hidden></div><div class="panel reveal"><h3>Recent champions</h3><div id="winners"></div></div></div>
   </div>
 </div></section>
 
@@ -330,14 +426,21 @@ details p{margin:0 0 20px;color:var(--mute)}
   <div class="news" id="posts"></div>
 </div></section>
 
-<div class="yt"><div class="wrap">
-  <div><h2>Watch <span style="color:var(--o)">Riyad Gaming</span></h2><p>Gameplay, highlights and new reels daily. Every cup final streams live.</p><a class="btn o" id="ytLink" href="#">Subscribe on YouTube</a></div>
-  <a id="ytBanner" href="#"><img src="images/banner.jpg" alt="Riyad Gaming channel banner"></a>
+<div class="yt" id="watch"><div class="wrap">
+  <div><span class="live" id="wLive" hidden>Live now</span><h2 id="wTitle" style="margin-top:10px">Watch <span style="color:var(--o)">Riyad Gaming</span></h2><p id="wText">Gameplay, highlights and new reels daily. Every cup final streams live.</p><div class="cta"><a class="btn o" id="ytLink" href="#" target="_blank" rel="noopener">Subscribe on YouTube</a><a class="btn ln" id="wFb" href="#" target="_blank" rel="noopener" hidden>Follow on Facebook</a></div></div>
+  <div id="wMedia"><a id="ytBanner" href="#" target="_blank" rel="noopener"><img src="images/banner.jpg" alt="Riyad Gaming channel banner" decoding="async"></a></div>
 </div></div>
+
+<section id="community" hidden><div class="wrap">
+  <div class="fbx reveal">
+    <div><h2>Follow us on Facebook</h2><p>Cup announcements, results, giveaways and new offers go up on our Facebook page first. Follow so you don't miss the next registration.</p><div class="cta"><a class="btn w" id="fbFollow" href="#" target="_blank" rel="noopener">Open our Facebook page</a><a class="btn ln" id="fbMsg" href="#" target="_blank" rel="noopener" hidden>Message on Messenger</a></div></div>
+    <div class="fbf" id="fbFeed"></div>
+  </div>
+</div></section>
 
 <section id="help"><div class="wrap faq">
   <div class="reveal"><h2>Help</h2><p class="mute">Quick answers. Anything else, message us.</p>
-    <div class="ask"><h3>Still stuck?</h3><p>We reply on WhatsApp during support hours.</p><a class="btn full" id="helpWa" href="#">Chat on WhatsApp</a><p class="small" style="color:#3a2410;text-align:center;margin:10px 0 0" id="helpNum"></p></div>
+    <div class="ask"><h3>Still stuck?</h3><p>We reply on WhatsApp during support hours.</p><a class="btn full" id="helpWa" href="#">Chat on WhatsApp</a><p class="small" style="color:#3a2410;text-align:center;margin:10px 0 0" id="helpNum"></p><div class="soc2" id="helpFbWrap" hidden><a class="btn sm ln" id="helpFb" href="#" target="_blank" rel="noopener">Facebook page</a></div></div>
   </div>
   <div id="faqs"></div>
 </div></section>
@@ -347,10 +450,10 @@ details p{margin:0 0 20px;color:var(--mute)}
 <footer class="ftr">
   <div class="wrap">
     <div><span class="logo" id="flogo"></span><p style="margin:14px 0 0;max-width:30em">Game top-ups and weekly eFootball tournaments from Bangladesh. Order and register on WhatsApp.</p>
-      <div class="soc"><a id="sYt" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" fill="currentColor"/></svg></a><a id="sWa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M5 19V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a id="sFb" href="#" aria-label="Facebook" hidden><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.2 1.3-1.2H17V2h-2.6C11.6 2 10.6 3.4 10.6 5.9V8H8.5v3.2h2.1V22H14V11.2h2.6L17 8z" fill="currentColor"/></svg></a></div>
+      <div class="soc"><a id="sYt" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" fill="currentColor"/></svg></a><a id="sWa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M5 19V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a id="sFb" href="#" target="_blank" rel="noopener" aria-label="Facebook" hidden><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.2 1.3-1.2H17V2h-2.6C11.6 2 10.6 3.4 10.6 5.9V8H8.5v3.2h2.1V22H14V11.2h2.6L17 8z" fill="currentColor"/></svg></a></div>
     </div>
     <div><h4>Top-up</h4><ul id="fGames"></ul></div>
-    <div><h4>Esports</h4><ul><li><a href="#cups">Tournaments</a></li><li><a href="#ranks">Leaderboard</a></li><li><a href="#team">Team</a></li><li><a href="#news">News</a></li></ul></div>
+    <div><h4>Esports</h4><ul><li><a href="#cups">Tournaments</a></li><li><a href="#matches">Match centre</a></li><li><a href="#ranks">Leaderboard</a></li><li><a href="#team">Team</a></li><li><a href="#news">News</a></li></ul></div>
     <div><h4>Support</h4><ul><li id="fHrs"></li><li><a id="fWa" href="#">WhatsApp <span id="fWaNum"></span></a></li><li><a href="#help">Help &amp; FAQ</a></li></ul></div>
   </div>
   <div class="fb"><div class="wrap"><span>© <span id="yr"></span> <span id="fName">Riyad Gaming</span></span><span>Independent reseller and tournament organiser. Not affiliated with Konami, Apple or any game publisher; all trademarks belong to their owners.</span></div></div>
@@ -393,7 +496,9 @@ details p{margin:0 0 20px;color:var(--mute)}
   <div class="sbd">
     <h2 id="eTitle" style="font-size:clamp(34px,5vw,48px)"></h2>
     <p class="mute" id="eMeta" style="margin:8px 0 14px"></p>
+    <div class="eacts"><a class="btn sm o" id="eWatch" href="#" target="_blank" rel="noopener" hidden>Watch live</a><button class="btn sm ln" id="eShare" type="button">Share</button><a class="btn sm ln" id="eCal" href="#" target="_blank" rel="noopener">Add to calendar</a></div>
     <div class="facts" id="eFacts"></div>
+    <div id="eBrWrap" hidden><h4 class="small" style="margin:18px 0 8px;font-weight:700">Bracket</h4><div class="bracket" id="eBracket"></div></div>
     <div class="cols"><div><h4>Prizes</h4><ul id="ePrizes"></ul></div><div><h4>Schedule</h4><ul id="eSched"></ul></div></div>
     <div class="cols" style="grid-template-columns:minmax(0,1fr)"><div><h4>Rules</h4><ul id="eRules"></ul></div></div>
     <form class="reg" id="regForm" novalidate>
@@ -407,6 +512,15 @@ details p{margin:0 0 20px;color:var(--mute)}
       <a class="btn o full" id="regSend" href="#" style="margin-top:16px">Send registration on WhatsApp</a>
       <p class="small" style="margin:8px 0 0">You'll get the group link and pay any entry fee in the chat.</p>
     </form>
+  </div>
+</div>
+
+<div class="sheet" id="plModal" role="dialog" aria-modal="true" aria-labelledby="pName" aria-hidden="true">
+  <div class="shd"><div class="av" id="pAv" style="width:52px;height:52px;border-radius:14px;font-size:24px"></div><div><h3 id="pName"></h3><div class="small" id="pSub"></div></div><button class="btn sm ln x" data-close>Close</button></div>
+  <div class="sbd">
+    <div class="facts f5" id="pFacts"></div>
+    <h4 class="small" style="margin:20px 0 4px;font-weight:700">Recent matches</h4>
+    <div id="pRec"></div>
   </div>
 </div>
 
@@ -452,7 +566,10 @@ const ART = {
 };
 const CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v4M8 20h8M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" stroke-linecap="round"/></svg>';
 
-let D = null, GAMES = [], cur = null, pick = null, qty = 1, filt = "up", cart = [], curEv = null;
+let D = null, GAMES = [], cur = null, pick = null, qty = 1, filt = "up", mfilt = null, cart = [], curEv = null;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ytId = u => (String(u||"").match(/(?:youtu\.be\/|[?&]v=|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];
+const initials = n => esc(String(n||"?").replace(/[^A-Za-z0-9]/g,"").slice(0,2).toUpperCase() || "?");
 try { cart = JSON.parse(localStorage.getItem("rg-cart2") || "[]"); } catch { cart = []; }
 const saveCart = () => { try { localStorage.setItem("rg-cart2", JSON.stringify(cart)); } catch {} };
 const waLink = text => `https://wa.me/${encodeURIComponent(D.settings.whatsapp)}${text ? "?text=" + encodeURIComponent(text) : ""}`;
@@ -509,29 +626,32 @@ function renderCart(){
 }
 
 /* ---------- tournaments ---------- */
-const when = t => new Date(`${t.date}T${t.time || "00:00"}`);
-const isUp = t => t.status !== "Finished" && when(t) > new Date();
+const when = t => new Date(`${t.date}T${(t.time || "00:00").padStart(5,"0")}:00+06:00`);
+const isLive = t => t.status === "Live" || (t.status !== "Finished" && when(t) <= new Date() && new Date() - when(t) < 5*3600e3);
+const isUp = t => t.status !== "Finished" && (when(t) > new Date() || isLive(t));
 const isFull = t => t.status === "Full" || +t.filled >= +t.slots;
 const fmtDay = d => d.toLocaleString("en",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 const pct = t => Math.min(100, Math.round((+t.filled||0)/(+t.slots||1)*100));
-const tag = t => !isUp(t) ? `<span class="tag">Finished</span>` : isFull(t) ? `<span class="tag full">Full</span>` : `<span class="tag open">Open</span>`;
+const tag = t => !isUp(t) ? `<span class="tag">Finished</span>` : isLive(t) ? `<span class="tag lv">Live now</span>` : isFull(t) ? `<span class="tag full">Full</span>` : `<span class="tag open">Open</span>`;
 const facts = (t,fin) => `<div><span>Prize</span><b>${esc(t.prize)}</b></div><div><span>Entry</span><b>${esc(t.entry)}</b></div><div><span>${fin?"Winner":"Players"}</span><b>${fin?esc(t.winner||"–"):`${esc(t.filled)}/${esc(t.slots)}`}</b></div>`;
-function split(){ const ts=[...D.tournaments].sort((a,b)=>when(a)-when(b)); return {up:ts.filter(isUp), done:ts.filter(t=>!isUp(t)).reverse()}; }
+function split(){ const ts=[...D.tournaments].sort((a,b)=>(isLive(b)-isLive(a))||(when(a)-when(b))); return {up:ts.filter(isUp), done:ts.filter(t=>!isUp(t)).reverse()}; }
 function renderEvents(){
   const {up, done} = split(), list = filt === "up" ? up : done;
-  $("evs").innerHTML = list.length ? list.map(t => {
+  $("evs").innerHTML = list.length ? list.map((t,k) => {
     const d = when(t), fin = !isUp(t), i = D.tournaments.indexOf(t), c = img(t.image);
-    return `<article class="ev${fin?" done":""}"><div class="cv">${c?`<img src="${esc(c)}" alt="">`:""}<div class="dt"><b>${d.getDate()}</b>${d.toLocaleString("en",{month:"long"})}</div></div><div class="bd"><div style="display:flex;gap:6px;flex-wrap:wrap">${tag(t)}<span class="tag">${esc(t.game)}</span><span class="tag">${esc(t.type||"Solo")}</span></div><h3>${esc(t.title)}</h3><div class="small">${esc(t.format)} · ${fmtDay(d)}</div><div class="facts">${facts(t,fin)}</div>${fin?"":`<div class="bar"><i style="width:${pct(t)}%"></i></div>`}<div class="acts"><button class="btn sm ln" data-ev="${i}">Details</button>${fin?"":`<button class="btn sm o" data-ev="${i}" data-reg ${isFull(t)?"disabled":""}>Register</button>`}</div></div></article>`;
+    return `<article class="ev${fin?" done":""}" style="--i:${k}"><div class="cv">${c?`<img src="${esc(c)}" alt="" loading="lazy" decoding="async">`:""}<div class="dt"><b>${d.getDate()}</b>${d.toLocaleString("en",{month:"long"})}</div></div><div class="bd"><div style="display:flex;gap:6px;flex-wrap:wrap">${tag(t)}<span class="tag">${esc(t.game)}</span><span class="tag">${esc(t.type||"Solo")}</span></div><h3>${esc(t.title)}</h3><div class="small">${esc(t.format)} · ${fmtDay(d)}</div><div class="facts">${facts(t,fin)}</div>${fin?"":`<div class="bar"><i style="width:${pct(t)}%"></i></div>`}<div class="acts"><button class="btn sm ln" data-ev="${i}">Details</button>${fin?"":`<button class="btn sm o" data-ev="${i}" data-reg ${isFull(t)||isLive(t)?"disabled":""}>${isLive(t)?"Live now":"Register"}</button>`}</div></div></article>`;
   }).join("") : `<div class="empty">No ${filt==="up"?"upcoming cups":"results"} yet. Follow the channel for the next announcement.</div>`;
   $("evs").scrollLeft = 0;
   document.querySelectorAll("#cups .pills button").forEach(b => b.setAttribute("aria-selected", b.dataset.f === filt));
   const ws = done.filter(t => t.winner).slice(0,4);
-  $("winners").innerHTML = ws.length ? ws.map(t => `<div class="win"><span class="cup">${CUP}</span><div><b>${esc(t.winner)}</b><div class="small">${esc(t.title)} · ${when(t).toLocaleDateString("en",{day:"numeric",month:"short"})}</div></div></div>`).join("") : `<p class="small">Champions appear here after each cup.</p>`;
+  $("winners").innerHTML = ws.length ? ws.map(t => `<button class="win" data-pn="${esc(t.winner)}"><span class="cup">${CUP}</span><div><b>${esc(t.winner)}</b><div class="small">${esc(t.title)} · ${when(t).toLocaleDateString("en",{day:"numeric",month:"short"})}</div></div></button>`).join("") : `<p class="small">Champions appear here after each cup.</p>`;
 }
 function renderNext(){
   const f = split().up[0];
   if(!f){ $("next").innerHTML = `<span class="tag hot">Tournaments</span><h3>Next cup soon</h3><p class="mute">Follow the channel for the announcement.</p>`; return; }
   const i = D.tournaments.indexOf(f);
+  clearInterval(renderNext.t);
+  if(isLive(f)){ $("next").innerHTML = `<span class="tag lv">Live now</span><h3>${esc(f.title)}</h3><div class="mute">${esc(f.format)} · started ${fmtDay(when(f))}</div><div class="row" style="margin:18px 0 0"><span>${esc(f.filled)} players</span><b>Prize ${esc(f.prize)}</b></div><div class="bar"><i style="width:${pct(f)}%"></i></div><div style="display:flex;gap:8px">${D.settings.live?`<a class="btn o" style="flex:1" href="${safeUrl(D.settings.live)}" target="_blank" rel="noopener">Watch live</a>`:""}<button class="btn w" style="flex:1" data-ev="${i}">Details</button></div>`; return; }
   $("next").innerHTML = `<span class="tag hot">Next cup</span><h3>${esc(f.title)}</h3><div class="mute">${esc(f.format)} · ${fmtDay(when(f))}</div><div class="cd" id="cd"></div><div class="row"><span>${esc(f.filled)} of ${esc(f.slots)} places</span><b>Prize ${esc(f.prize)}</b></div><div class="bar"><i style="width:${pct(f)}%"></i></div><button class="btn o full" data-ev="${i}" data-reg ${isFull(f)?"disabled":""}>Register · ${esc(f.entry)}</button>`;
   const tick = () => { const s = Math.max(0,(when(f)-new Date())/1000), u = [s/86400, s%86400/3600, s%3600/60, s%60].map(Math.floor), el = $("cd"); if(el) el.innerHTML = u.map((n,k)=>`<div><b>${String(n).padStart(2,"0")}</b><span>${["days","hrs","min","sec"][k]}</span></div>`).join(""); };
   tick(); clearInterval(renderNext.t); renderNext.t = setInterval(tick, 1000);
@@ -544,12 +664,71 @@ function openEvent(i, toReg){
   $("eFacts").innerHTML = facts(t, fin);
   const li = (el, x) => $(el).innerHTML = lines(x).map(s=>`<li>${esc(s)}</li>`).join("") || "<li>To be announced</li>";
   li("ePrizes", t.prizes); li("eSched", t.schedule); li("eRules", t.rules);
-  $("regForm").hidden = fin || isFull(t);
+  $("regForm").hidden = fin || isFull(t) || isLive(t);
   $("rTeamWrap").hidden = !/duo|squad|team/i.test(t.type || "");
-  updReg(); show("evModal");
-  history.replaceState(null, "", "#" + slug(t.title));
+  const ms = (D.matches||[]).filter(m => m.event === t.title);
+  $("eBrWrap").hidden = !ms.length; $("eBracket").innerHTML = bracket(ms);
+  $("eWatch").hidden = !(isLive(t) && D.settings.live); $("eWatch").href = safeUrl(D.settings.live);
+  $("eCal").hidden = fin;
+  const st = when(t), z = d => d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+  $("eCal").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.title+" – "+D.settings.name)}&dates=${z(st)}/${z(new Date(+st+3*3600e3))}&details=${encodeURIComponent(`${t.format} · Prize ${t.prize} · Entry ${t.entry}\n${location.origin+location.pathname}#${slug(t.title)}`)}`;
+  updReg(); show("evModal", "#" + slug(t.title));
   if(toReg && !$("regForm").hidden) setTimeout(()=>$("regForm").scrollIntoView({behavior:"smooth",block:"start"}), 250);
 }
+function bracket(ms){
+  const rounds = [];
+  ms.forEach(m => { const n = m.round || "Matches"; let r = rounds.find(x => x.n === n); if(!r) rounds.push(r = {n, ms:[]}); r.ms.push(m); });
+  return rounds.map(r => `<div class="rd"><h5>${esc(r.n)}</h5><div class="rms">${r.ms.map(m => { const f = m.status === "Finished", h = +m.homeScore, a = +m.awayScore, sc = x => (f || m.status === "Live") ? esc(x) : "–";
+    return `<div class="bm"><div class="${f&&h>a?"w":""}"><span>${esc(m.home)}</span><b>${sc(m.homeScore)}</b></div><div class="${f&&a>h?"w":""}"><span>${esc(m.away)}</span><b>${sc(m.awayScore)}</b></div></div>`; }).join("")}</div></div>`).join("");
+}
+async function shareEvent(){
+  const url = location.origin + location.pathname + "#" + slug(curEv.title);
+  try { if(navigator.share){ await navigator.share({title: curEv.title, text: `${curEv.title} – ${D.settings.name}`, url}); return; } } catch(e){ if(e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch { toast(url); }
+}
+
+/* ---------- match centre ---------- */
+const mWhen = m => new Date(`${m.date}T${(m.time || "00:00").padStart(5,"0")}:00+06:00`);
+function mGroups(){
+  const ms = D.matches || [];
+  return {
+    live: ms.filter(m => m.status === "Live"),
+    up: ms.filter(m => m.status !== "Live" && m.status !== "Finished").sort((a,b) => mWhen(a)-mWhen(b)),
+    done: ms.filter(m => m.status === "Finished").sort((a,b) => mWhen(b)-mWhen(a))
+  };
+}
+function matchCard(m, k){
+  const fin = m.status === "Finished", lv = m.status === "Live", h = +m.homeScore, a = +m.awayScore;
+  const hw = fin && h > a, aw = fin && a > h, d = mWhen(m);
+  const sc = fin || lv ? `${esc(m.homeScore ?? 0)} – ${esc(m.awayScore ?? 0)}` : d.toLocaleTimeString("en",{hour:"numeric",minute:"2-digit"});
+  const st = lv ? `<span class="tag lv">Live</span>` : fin ? `<span class="tag">Full time</span>` : `<span class="tag open">Upcoming</span>`;
+  const vid = m.video ? `<a class="btn sm ${lv?"o":"ln"}" href="${safeUrl(m.video)}" target="_blank" rel="noopener">${lv?"Watch live":fin?"Highlights":"Stream"}</a>` : "";
+  return `<article class="mt${lv?" lv":""}" style="--i:${k}"><div class="mh"><span>${esc(m.event)}${m.round?` · ${esc(m.round)}`:""}</span>${st}</div><div class="vs"><button class="tm${aw?" l":""}" data-pn="${esc(m.home)}">${esc(m.home)}</button><b>${sc}</b><button class="tm r${hw?" l":""}" data-pn="${esc(m.away)}">${esc(m.away)}</button></div><div class="mf"><span class="small">${d.toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short"})}</span>${vid}</div></article>`;
+}
+function renderMatches(){
+  const g = mGroups(), tabs = [["live",`Live (${g.live.length})`],["up","Upcoming"],["done","Results"]].filter(([k]) => k !== "live" || g.live.length);
+  if(!mfilt || !g[mfilt] || (mfilt === "live" && !g.live.length)) mfilt = g.live.length ? "live" : g.up.length ? "up" : "done";
+  $("mPills").innerHTML = tabs.map(([k,l]) => `<button role="tab" data-mf="${k}" aria-selected="${k===mfilt}">${l}</button>`).join("");
+  const list = g[mfilt].slice(0, 9);
+  $("mts").innerHTML = list.length ? list.map(matchCard).join("") : `<div class="empty">No ${mfilt==="up"?"upcoming matches":"results"} yet.</div>`;
+}
+
+/* ---------- players ---------- */
+function openPlayer(name){
+  const lb = D.leaderboard || [], i = lb.findIndex(p => p.player === name), p = lb[i] || {player:name};
+  const cups = D.tournaments.filter(t => t.winner === name).length;
+  const ms = (D.matches || []).filter(m => m.status === "Finished" && (m.home === name || m.away === name)).sort((a,b) => mWhen(b)-mWhen(a));
+  const sp = D.spotlight && D.spotlight.player === name ? D.spotlight : null, ph = img(sp?.photo) || img((D.team||[]).find(t => t.name === name)?.photo);
+  $("pAv").innerHTML = ph ? `<img src="${esc(ph)}" alt="">` : initials(name);
+  $("pName").textContent = name;
+  $("pSub").textContent = i > -1 ? `Rank #${i+1} this season` : "Riyad Gaming player";
+  const wr = +p.played ? Math.round((+p.wins||0)/(+p.played)*100) + "%" : "–";
+  $("pFacts").innerHTML = [["Points", p.points ?? "–"],["Wins", p.wins ?? "–"],["Played", p.played || "–"],["Win rate", wr],["Cups won", cups]].map(([l,v]) => `<div><span>${l}</span><b>${esc(v)}</b></div>`).join("");
+  $("pRec").innerHTML = ms.length ? ms.slice(0,6).map(m => { const home = m.home === name, me = +(home?m.homeScore:m.awayScore), op = +(home?m.awayScore:m.homeScore), r = me > op ? "W" : me < op ? "L" : "D";
+    return `<div class="rec"><i class="${r}">${r}</i><div style="flex:1"><b>${me}–${op}</b> vs ${esc(home?m.away:m.home)}<div class="small">${esc(m.event)}${m.round?` · ${esc(m.round)}`:""}</div></div></div>`; }).join("") : `<p class="small">No recorded matches yet.</p>`;
+  show("plModal");
+}
+
 function updReg(){
   if(!curEv) return;
   const team = $("rTeamWrap").hidden ? "" : `\nTeammate: ${$("rTeam").value||"-"}`;
@@ -567,7 +746,23 @@ function renderRest(){
   $("logo").innerHTML = lg; $("flogo").innerHTML = lg;
   if(img(s.banner)) $("ytBanner").querySelector("img").src = img(s.banner);
   for(const id of ["ytLink","ytMore","ytBanner","sYt"]) $(id).href = safeUrl(s.youtube);
-  if(s.facebook){ $("sFb").href = safeUrl(s.facebook); $("sFb").hidden = false; }
+  const fb = safeUrl(s.facebook);
+  if(fb !== "#"){
+    for(const id of ["sFb","mFb","wFb","fbFollow","helpFb"]){ $(id).href = fb; $(id).hidden = false; }
+    $("helpFbWrap").hidden = false; $("community").hidden = false;
+    const page = (fb.match(/facebook\.com\/([^/?#]+)/i)||[])[1];
+    if(page && !/^(profile\.php|people|groups|share)$/i.test(page)){ $("fbMsg").href = "https://m.me/" + encodeURIComponent(page); $("fbMsg").hidden = false; }
+    $("fbFeed").innerHTML = `<iframe title="${esc(s.name)} on Facebook" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(fb)}&tabs=timeline&width=500&height=440&small_header=true&hide_cover=false&show_facepile=true"></iframe>`;
+  }
+  const live = safeUrl(s.live);
+  if(live !== "#"){
+    $("hLive").hidden = false; $("wLive").hidden = false;
+    $("wTitle").innerHTML = `We're <span style="color:var(--o)">live</span>`;
+    $("wText").textContent = "Watch the stream now. Cup finals, showmatches and giveaways happen live.";
+    $("ytLink").textContent = "Open the stream"; $("ytLink").href = live;
+    const id = ytId(live);
+    if(id) $("wMedia").innerHTML = `<div class="vid"><iframe title="Live stream" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+  }
   const wa = waLink(""), num = "+" + s.whatsapp;
   for(const id of ["hWa","helpWa","sWa","fWa","fab"]) $(id).href = wa;
   $("fWaNum").textContent = num; $("helpNum").textContent = num;
@@ -575,8 +770,13 @@ function renderRest(){
   $("fName").textContent = s.name; $("yr").textContent = new Date().getFullYear();
   $("nums").innerHTML = (D.stats||[]).slice(0,4).map(x => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("");
   const lb = D.leaderboard||[], mx = Math.max(1, ...lb.map(p => +p.points||0));
-  $("board").innerHTML = lb.length ? lb.map((p,i) => `<div class="rank"><span class="n">${i+1}</span><div><b>${esc(p.player)}</b><div class="small">${esc(p.wins)} wins</div></div><b>${esc(p.points)} pts</b><div class="pb"><i style="width:${Math.round((+p.points||0)/mx*100)}%"></i></div></div>`).join("") : `<p class="small">The leaderboard starts after the first cup.</p>`;
-  $("teamList").innerHTML = (D.team||[]).map(p => `<div class="pl reveal"><div class="ph">${img(p.photo)?`<img src="${esc(img(p.photo))}" alt="">`:`<span>${esc(String(p.name).slice(0,2).toUpperCase())}</span>`}</div><div class="in"><h3>${esc(p.name)}</h3><p>${esc(p.role)} · ${esc(p.game)}</p></div></div>`).join("");
+  $("board").innerHTML = lb.length ? lb.map((p,i) => `<button class="rank" data-pn="${esc(p.player)}"><span class="n">${i+1}</span><div><b>${esc(p.player)}</b><div class="small">${esc(p.wins)} wins${+p.played?` · ${Math.round((+p.wins||0)/(+p.played)*100)}% win rate`:""}</div></div><b>${esc(p.points)} pts</b><div class="pb"><i style="width:${Math.round((+p.points||0)/mx*100)}%"></i></div></button>`).join("") : `<p class="small">The leaderboard starts after the first cup.</p>`;
+  const sp = D.spotlight;
+  if(sp && sp.player){
+    const chips = lines(sp.stats).map(x => { const [a, ...b] = x.split(":"); return b.length ? `<span><b>${esc(b.join(":").trim())}</b>${esc(a)}</span>` : `<span>${esc(x)}</span>`; }).join("");
+    $("spot").outerHTML = `<div class="spot reveal" id="spot"><div class="av">${img(sp.photo)?`<img src="${esc(img(sp.photo))}" alt="" loading="lazy">`:initials(sp.player)}</div><div><span class="tag hot">${esc(sp.title || "Player of the week")}</span><h3>${esc(sp.player)}</h3><p>${esc(sp.detail)}</p>${chips?`<div class="chips">${chips}</div>`:""}<button class="btn sm o" data-pn="${esc(sp.player)}">View profile</button></div></div>`;
+  }
+  $("teamList").innerHTML = (D.team||[]).map(p => `<div class="pl reveal"><div class="ph">${img(p.photo)?`<img src="${esc(img(p.photo))}" alt="" loading="lazy" decoding="async">`:`<span>${esc(String(p.name).slice(0,2).toUpperCase())}</span>`}</div><div class="in"><h3>${esc(p.name)}</h3><p>${esc(p.role)} · ${esc(p.game)}</p></div></div>`).join("");
   $("ach").innerHTML = (D.achievements||[]).map(a => `<div class="reveal"><b>${esc(a.year)}</b><h3>${esc(a.title)}</h3><p>${esc(a.detail)}</p></div>`).join("");
   const ps = D.partners||[];
   $("partners").innerHTML = ps.length ? `<span class="small" style="font-weight:700">Partners</span>` + ps.map(p => p.link ? `<a class="p" href="${safeUrl(p.link)}">${esc(p.name)}</a>` : `<span class="p">${esc(p.name)}</span>`).join("") : "";
@@ -586,14 +786,31 @@ function renderRest(){
 }
 
 /* ---------- layers ---------- */
-let layer = null;
-function show(id){ hide(true); layer = id; $(id).classList.add("on"); $(id).setAttribute("aria-hidden","false"); $("scrim").classList.add("on"); document.body.classList.add("lock"); setTimeout(()=>$(id).querySelector("[data-close]").focus(), 50); }
-function hide(quiet){ if(!layer) return; $(layer).classList.remove("on"); $(layer).setAttribute("aria-hidden","true"); $("scrim").classList.remove("on"); document.body.classList.remove("lock"); if(layer==="evModal" && !quiet) history.replaceState(null,"",location.pathname+location.search); layer = null; }
+let layer = null, pushed = false, back = null;
+function close(){ if(!layer) return; const el = $(layer); el.classList.remove("on"); el.setAttribute("aria-hidden","true"); $("scrim").classList.remove("on"); document.body.classList.remove("lock"); layer = null; if(back && document.contains(back)) back.focus({preventScroll:true}); }
+function show(id, hash){
+  const url = hash || location.pathname + location.search + (location.hash && !layer ? location.hash : "");
+  if(layer){ const was = $(layer); was.classList.remove("on"); was.setAttribute("aria-hidden","true"); if(pushed) history.replaceState({rg:id}, "", url); }
+  else { back = document.activeElement; history.pushState({rg:id}, "", url); pushed = true; }
+  layer = id; $(id).classList.add("on"); $(id).setAttribute("aria-hidden","false"); $(id).querySelector(".sbd")?.scrollTo(0,0);
+  $("scrim").classList.add("on"); document.body.classList.add("lock");
+  setTimeout(()=>$(id).querySelector("[data-close]").focus({preventScroll:true}), 50);
+}
+function hide(){ if(!layer) return; if(pushed){ pushed = false; history.back(); } else close(); }
+addEventListener("popstate", () => { if(layer){ pushed = false; close(); } });
+document.querySelectorAll(".sheet").forEach(sh => {
+  const hd = sh.querySelector(".shd"); let y0 = null, dy = 0;
+  hd.addEventListener("touchstart", e => { if(innerWidth > 640 || e.target.closest("button,a")) return; y0 = e.touches[0].clientY; dy = 0; sh.style.transition = "none"; }, {passive:true});
+  hd.addEventListener("touchmove", e => { if(y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sh.style.transform = `translateY(${dy}px)`; }, {passive:true});
+  hd.addEventListener("touchend", () => { if(y0 === null) return; y0 = null; sh.style.transition = ""; sh.style.transform = ""; if(dy > 90) hide(); });
+});
 function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("show"),2200); }
 
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-game]"); if(g){ e.preventDefault(); openGame(g.dataset.game); return; }
   const ev = e.target.closest("[data-ev]"); if(ev){ openEvent(+ev.dataset.ev, ev.hasAttribute("data-reg")); return; }
+  const pn = e.target.closest("[data-pn]"); if(pn){ openPlayer(pn.dataset.pn); return; }
+  const mf = e.target.closest("[data-mf]"); if(mf){ mfilt = mf.dataset.mf; renderMatches(); return; }
   const pk = e.target.closest("[data-pk]"); if(pk){ pick = cur.packs.find(p => p.key === pk.dataset.pk); renderPacks(); updBuy(); }
   const ci = e.target.closest("[data-ci]"); if(ci){ const c = cart[ci.dataset.ci]; c.qty += +ci.dataset.d; if(c.qty < 1) cart.splice(ci.dataset.ci, 1); renderCart(); }
   const f = e.target.closest("#cups .pills button"); if(f){ filt = f.dataset.f; renderEvents(); }
@@ -615,6 +832,8 @@ $("openCart").addEventListener("click", () => show("drawer"));
 $("sendWa").addEventListener("click", e => { if(!cart.length){ e.preventDefault(); toast("Your cart is empty"); } });
 $("cForm").addEventListener("input", renderCart);
 $("regForm").addEventListener("input", updReg);
+$("eShare").addEventListener("click", shareEvent);
+addEventListener("scroll", () => $("hdr").classList.toggle("sc", scrollY > 10), {passive:true});
 for(const f of ["bForm","cForm","regForm"]) $(f).addEventListener("submit", e => e.preventDefault());
 $("copyOrder").addEventListener("click", async () => { try{ await navigator.clipboard.writeText(orderText()); toast("Order copied"); } catch { toast("Couldn't copy"); } });
 const step = d => { const s = $("evs"), c = s.querySelector(".ev"); s.scrollBy({left: d * ((c?.offsetWidth || 300) + 16), behavior:"smooth"}); };
@@ -625,15 +844,27 @@ addEventListener("keydown", e => { if(e.key==="Escape") hide(); });
 
 const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {rootMargin:"0px 0px -40px 0px"});
 const navObs = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting) document.querySelectorAll("nav.main a").forEach(a => a.classList.toggle("on", a.hash === "#"+x.target.id)); }), {rootMargin:"-40% 0px -55% 0px"});
-function fromHash(){ const h = location.hash.slice(1); if(!h || !D) return; const i = D.tournaments.findIndex(t => slug(t.title) === h); if(i > -1) openEvent(i); else { const g = GAMES.find(x => x.id === h); if(g) openGame(g.id); } }
+function fromHash(x){ const h = typeof x === "string" ? x : location.hash.slice(1); if(!h || !D || layer) return; const i = D.tournaments.findIndex(t => slug(t.title) === h); if(i > -1) openEvent(i); else { const g = GAMES.find(x => x.id === h); if(g) openGame(g.id); } }
 addEventListener("hashchange", fromHash);
+function countUp(){
+  if(calm) return;
+  document.querySelectorAll("#nums b").forEach(b => {
+    const m = b.textContent.match(/^(\D*)([\d,]+)(.*)$/); if(!m) return;
+    const end = +m[2].replace(/,/g,""), t0 = performance.now(), fmt = n => m[1] + (m[2].includes(",") ? n.toLocaleString("en") : n) + m[3];
+    const f = t => { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); b.textContent = fmt(Math.round(end * e)); if(k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+}
 
 fetch("data/site.json", {cache:"no-cache"}).then(r => { if(!r.ok) throw 0; return r.json(); }).then(d => {
   D = d; GAMES = buildGames();
-  renderRest(); renderGames(); renderNext(); renderEvents(); renderCart();
+  renderRest(); renderGames(); renderNext(); renderEvents(); renderMatches(); renderCart();
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   document.querySelectorAll("main section[id], #topup").forEach(s => navObs.observe(s));
-  fromHash();
+  countUp();
+  const h = location.hash.slice(1);
+  if(h && (D.tournaments.some(t => slug(t.title) === h) || GAMES.some(g => g.id === h))){ history.replaceState(null, "", location.pathname + location.search); fromHash(h); }
+  setInterval(() => { renderNext(); }, 60000);
 }).catch(() => { $("games").innerHTML = '<div class="empty">Could not load the shop. Please refresh the page.</div>'; });
 }
 </script>
