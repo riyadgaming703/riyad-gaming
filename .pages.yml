@@ -1,0 +1,136 @@
+# Admin panel settings for Pages CMS (https://app.pagescms.org) - free, log in with GitHub
+media:
+  input: images
+  output: images
+content:
+  - name: site
+    label: Website content
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: settings
+        label: Settings
+        type: object
+        fields:
+          - { name: name, label: Website name, type: string }
+          - { name: logo, label: "Logo image (optional - leave empty to use the built-in orange RG badge)", type: image }
+          - { name: banner, label: YouTube banner image, type: image }
+          - { name: whatsapp, label: "WhatsApp number (country code, no +, e.g. 8801712345678)", type: string }
+          - { name: youtube, label: YouTube channel link, type: string }
+          - { name: facebook, label: Facebook page link (optional), type: string }
+          - { name: hours, label: Support hours, type: string }
+          - { name: notice, label: Announcement bar (leave empty to hide), type: string }
+      - name: stats
+        label: Numbers strip under the top section
+        type: object
+        list: true
+        fields:
+          - { name: value, label: "Number (e.g. 40+)", type: string }
+          - { name: label, label: Label, type: string }
+      - name: coins
+        label: eFootball coin packs
+        type: object
+        list: true
+        fields:
+          - { name: amount, label: Coins, type: number }
+          - { name: price, label: Price (BDT), type: number }
+          - { name: label, label: "Badge (e.g. Popular, optional)", type: string }
+      - name: giftcards
+        label: Apple USA gift cards
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Card value (USD), type: number }
+          - { name: price, label: Price (BDT), type: number }
+          - { name: label, label: Badge (optional), type: string }
+      - name: topups
+        label: Other top-ups
+        type: object
+        list: true
+        fields:
+          - { name: game, label: Game, type: string }
+          - { name: item, label: Item, type: string }
+          - { name: price, label: Price (BDT), type: number }
+      - name: tournaments
+        label: Events and tournaments
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Event name, type: string }
+          - { name: game, label: Game, type: string }
+          - name: type
+            label: Players per entry
+            type: select
+            options:
+              values: [Solo, Duo, Squad]
+          - { name: date, label: Date, type: date }
+          - { name: time, label: "Start time (24h, e.g. 20:00)", type: string }
+          - { name: format, label: "Format (e.g. 1v1 knockout)", type: string }
+          - { name: prize, label: Prize pool, type: string }
+          - { name: entry, label: "Entry fee (e.g. Free or ৳50)", type: string }
+          - { name: slots, label: Total slots, type: number }
+          - { name: filled, label: Slots filled, type: number }
+          - name: status
+            label: Status
+            type: select
+            options:
+              values: [Open, Full, Finished]
+          - { name: winner, label: Winner (after it ends), type: string }
+          - { name: image, label: Cover image (optional), type: image }
+          - { name: prizes, label: "Prize split - one per line (1st: 3,000 coins)", type: text }
+          - { name: schedule, label: "Schedule - one per line", type: text }
+          - { name: rules, label: "Rules - one per line", type: text }
+      - name: leaderboard
+        label: Leaderboard (top first)
+        type: object
+        list: true
+        fields:
+          - { name: player, label: Player, type: string }
+          - { name: points, label: Points, type: number }
+          - { name: wins, label: Wins, type: number }
+      - name: team
+        label: Team members
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role, type: string }
+          - { name: game, label: Game, type: string }
+          - { name: photo, label: Photo (optional), type: image }
+      - name: achievements
+        label: Achievements
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Year, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: detail, label: Detail, type: string }
+      - name: partners
+        label: Partners and sponsors
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: link, label: Website link (optional), type: string }
+      - name: news
+        label: Guides and news
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: date, label: Date, type: date }
+          - name: tag
+            label: Type
+            type: select
+            options:
+              values: [Guide, Esports]
+          - { name: summary, label: Short summary, type: text }
+          - { name: link, label: "Link (YouTube video, optional)", type: string }
+      - name: faq
+        label: Help questions
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: a, label: Answer, type: text }

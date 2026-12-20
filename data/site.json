@@ -1,0 +1,318 @@
+{
+  "settings": {
+    "name": "Riyad Gaming",
+    "logo": "",
+    "banner": "images/banner.jpg",
+    "whatsapp": "8801XXXXXXXXX",
+    "youtube": "https://youtube.com/@riyadgaming-p5o",
+    "facebook": "",
+    "hours": "10am – 12am, every day",
+    "notice": "New season cup starts 4 January. Registration is open."
+  },
+  "stats": [
+    {
+      "value": "40+",
+      "label": "Cups hosted"
+    },
+    {
+      "value": "1,200+",
+      "label": "Players joined"
+    },
+    {
+      "value": "250K",
+      "label": "Coins given away"
+    },
+    {
+      "value": "5–30 min",
+      "label": "Typical delivery"
+    }
+  ],
+  "coins": [
+    {
+      "amount": 130,
+      "price": 120,
+      "label": ""
+    },
+    {
+      "amount": 300,
+      "price": 260,
+      "label": ""
+    },
+    {
+      "amount": 550,
+      "price": 460,
+      "label": ""
+    },
+    {
+      "amount": 1040,
+      "price": 860,
+      "label": "Popular"
+    },
+    {
+      "amount": 2130,
+      "price": 1720,
+      "label": ""
+    },
+    {
+      "amount": 3250,
+      "price": 2600,
+      "label": ""
+    },
+    {
+      "amount": 5700,
+      "price": 4450,
+      "label": "Best value"
+    },
+    {
+      "amount": 12800,
+      "price": 9900,
+      "label": ""
+    }
+  ],
+  "giftcards": [
+    {
+      "value": 2,
+      "price": 270,
+      "label": ""
+    },
+    {
+      "value": 5,
+      "price": 650,
+      "label": ""
+    },
+    {
+      "value": 10,
+      "price": 1290,
+      "label": "Popular"
+    },
+    {
+      "value": 25,
+      "price": 3200,
+      "label": ""
+    },
+    {
+      "value": 50,
+      "price": 6350,
+      "label": ""
+    },
+    {
+      "value": 100,
+      "price": 12600,
+      "label": ""
+    }
+  ],
+  "topups": [
+    {
+      "game": "Free Fire",
+      "item": "115 diamonds",
+      "price": 95
+    },
+    {
+      "game": "Free Fire",
+      "item": "Weekly membership",
+      "price": 190
+    },
+    {
+      "game": "PUBG Mobile",
+      "item": "60 UC",
+      "price": 110
+    },
+    {
+      "game": "PUBG Mobile",
+      "item": "325 UC",
+      "price": 520
+    },
+    {
+      "game": "Google Play",
+      "item": "$10 USA card",
+      "price": 1300
+    }
+  ],
+  "tournaments": [
+    {
+      "title": "New Season Cup",
+      "game": "eFootball",
+      "date": "2027-01-04",
+      "time": "20:00",
+      "format": "1v1 knockout",
+      "prize": "5,000 coins",
+      "entry": "Free",
+      "slots": 64,
+      "filled": 41,
+      "status": "Open",
+      "type": "Solo",
+      "winner": "",
+      "rules": "Bring your own team, no restrictions on squad strength\nMatches 10 minutes, extra time and penalties on\nScreenshot every result and send it in the group\nNo-show after 10 minutes is a loss",
+      "prizes": "1st: 3,000 coins\n2nd: 1,500 coins\n3rd: 500 coins",
+      "schedule": "Check-in 7:30 PM\nRound of 64 – 8:00 PM\nQuarter-finals – 9:30 PM\nFinal – 10:30 PM, live on YouTube"
+    },
+    {
+      "title": "Friday Night Duel",
+      "game": "eFootball",
+      "date": "2027-01-08",
+      "time": "21:30",
+      "format": "1v1 Swiss, 5 rounds",
+      "prize": "2,130 coins",
+      "entry": "৳50",
+      "slots": 32,
+      "filled": 12,
+      "status": "Open",
+      "type": "Solo",
+      "winner": "",
+      "rules": "5 Swiss rounds, top 8 go to playoffs\nMatches 10 minutes\nScreenshot every result",
+      "prizes": "1st: 1,300 coins\n2nd: 550 coins\n3rd: 280 coins",
+      "schedule": "Check-in 9:00 PM\nRound 1 – 9:30 PM\nPlayoffs – 11:30 PM"
+    },
+    {
+      "title": "Squad Clash",
+      "game": "eFootball",
+      "date": "2027-01-17",
+      "time": "19:00",
+      "format": "Co-op 2v2",
+      "prize": "৳3,000",
+      "entry": "৳100 per team",
+      "slots": 16,
+      "filled": 3,
+      "status": "Open",
+      "type": "Duo",
+      "winner": "",
+      "rules": "Teams of 2 in co-op mode\nBoth players must be in the WhatsApp group\nMatches 10 minutes",
+      "prizes": "1st: ৳2,000\n2nd: ৳1,000",
+      "schedule": "Check-in 6:30 PM\nGroup stage – 7:00 PM\nFinal – 9:30 PM, live on YouTube"
+    },
+    {
+      "title": "December Cup",
+      "game": "eFootball",
+      "date": "2026-12-14",
+      "time": "20:00",
+      "format": "1v1 knockout",
+      "prize": "3,250 coins",
+      "entry": "Free",
+      "slots": 64,
+      "filled": 64,
+      "status": "Finished",
+      "type": "Solo",
+      "winner": "Shadow_FC",
+      "rules": "Bring your own team\nMatches 10 minutes",
+      "prizes": "1st: 2,000 coins\n2nd: 850 coins\n3rd: 400 coins",
+      "schedule": "Final played 14 December"
+    }
+  ],
+  "leaderboard": [
+    {
+      "player": "Shadow_FC",
+      "points": 42,
+      "wins": 14
+    },
+    {
+      "player": "Tanvir10",
+      "points": 39,
+      "wins": 13
+    },
+    {
+      "player": "RedTiger",
+      "points": 33,
+      "wins": 11
+    },
+    {
+      "player": "NeymarBD",
+      "points": 30,
+      "wins": 10
+    },
+    {
+      "player": "Ghost_GK",
+      "points": 27,
+      "wins": 9
+    }
+  ],
+  "team": [
+    {
+      "name": "Riyad",
+      "role": "Founder & creator",
+      "game": "eFootball",
+      "photo": ""
+    },
+    {
+      "name": "Shadow_FC",
+      "role": "Pro player",
+      "game": "eFootball",
+      "photo": ""
+    },
+    {
+      "name": "Tanvir10",
+      "role": "Pro player",
+      "game": "eFootball",
+      "photo": ""
+    },
+    {
+      "name": "Ghost_GK",
+      "role": "Tournament admin",
+      "game": "eFootball",
+      "photo": ""
+    }
+  ],
+  "achievements": [
+    {
+      "year": "2026",
+      "title": "December Cup",
+      "detail": "64 players, streamed live on YouTube"
+    },
+    {
+      "year": "2026",
+      "title": "First 1,000 registered players",
+      "detail": "Across all Riyad Gaming cups"
+    },
+    {
+      "year": "2025",
+      "title": "Riyad Gaming channel launched",
+      "detail": "Gameplay, highlights and daily reels"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Your sponsor here",
+      "link": ""
+    }
+  ],
+  "news": [
+    {
+      "title": "Best 4-2-2-2 setup for the new season",
+      "date": "2026-12-18",
+      "tag": "Guide",
+      "summary": "Instructions, player roles and the counter we use against quick counter-attack teams.",
+      "link": ""
+    },
+    {
+      "title": "December Cup results",
+      "date": "2026-12-15",
+      "tag": "Esports",
+      "summary": "64 players, one champion. Full bracket and highlights from the final on the channel.",
+      "link": ""
+    },
+    {
+      "title": "How to save coins for Epic packs",
+      "date": "2026-12-10",
+      "tag": "Guide",
+      "summary": "When to spend, when to wait, and which campaigns give free coins.",
+      "link": ""
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does delivery take?",
+      "a": "Most orders are done in 5–30 minutes during support hours. Late-night orders are delivered the next morning."
+    },
+    {
+      "q": "Do you need my eFootball password?",
+      "a": "No. Never share your password with anyone. We only need your ID to deliver."
+    },
+    {
+      "q": "Will an Apple USA card work on my Bangladesh Apple ID?",
+      "a": "No. US gift cards only redeem on an Apple ID set to the United States region."
+    },
+    {
+      "q": "How do I join a tournament?",
+      "a": "Press Register on the tournament, send the message on WhatsApp, and we add you to the bracket group."
+    }
+  ]
+}
